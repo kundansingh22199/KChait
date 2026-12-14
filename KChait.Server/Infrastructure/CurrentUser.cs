@@ -1,0 +1,1 @@
+using System.Security.Claims;namespace KChait.Server.Infrastructure;public static class CurrentUser{public static int Id(this ClaimsPrincipal p)=>int.TryParse(p.FindFirstValue(ClaimTypes.NameIdentifier),out var id)?id:throw new UnauthorizedAccessException();}

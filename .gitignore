@@ -370,4 +370,5 @@ dist/
 .env.*
 !*.env.example
 backend/**/appsettings.Development.json
+KChait.Server/appsettings.Development.json
 backend/**/App_Data/uploads/

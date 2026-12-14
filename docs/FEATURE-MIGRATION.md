@@ -21,9 +21,9 @@ The source of truth for the old implementation is `kundansingh22199/ConnectHub` 
 - [ ] Generate and commit the first EF Core migration after reviewing the model
 - [ ] End-to-end test two-user chat, multiple tabs/devices, read receipts and reconnect behavior
 - [ ] Test voice/video negotiation, ICE/TURN relay, permissions, reject/missed/timeout and ringtone cleanup on real browsers
-- [ ] Finish React UI for group creation, message edit/delete/forward, reactions, starred messages and full call history controls
+- [x] Add initial React UI for group creation, message edit/delete/forward, reactions/star toggles, clear chat and call history timeline (advanced starred-message browsing and richer call controls remain)
 - [ ] Configure valid VAPID keys and test push delivery while the browser is closed/backgrounded
-- [ ] Add production durable private file storage, malware scanning, size/content validation and retention policies
+- [ ] Replace local upload storage with durable private storage; add malware scanning, content-signature validation and retention policies
 - [ ] Add API rate limiting, request validation, audit logging, account recovery, profile image upload and security review
 - [ ] Add automated API integration and browser tests
 

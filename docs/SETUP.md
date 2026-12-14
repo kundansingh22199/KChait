@@ -12,10 +12,10 @@
 From the repository root:
 
 ```powershell
-Copy-Item KChait.Server/appsettings.Development.example.json KChait.Server/appsettings.Development.json
+if (!(Test-Path KChait.Server/appsettings.Development.json)) { Copy-Item KChait.Server/appsettings.Development.example.json KChait.Server/appsettings.Development.json }
 ```
 
-Replace `Jwt:Key` with a private random secret of at least 32 characters. Keep this local file uncommitted.
+Open the existing `KChait.Server/appsettings.Development.json` and add/update `ConnectionStrings:DefaultConnection`, `Jwt:Issuer`, `Jwt:Audience`, and `Jwt:Key` from the example. Use a private random JWT secret of at least 32 characters. Do not overwrite any existing local settings; keep secrets uncommitted.
 
 ## 2. Database migrations
 

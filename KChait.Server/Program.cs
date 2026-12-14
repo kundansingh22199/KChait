@@ -1,8 +1,8 @@
 using System.Text;
-using KChait.Api.Data;
-using KChait.Api.Hubs;
-using KChait.Api.Models;
-using KChait.Api.Services;
+using KChait.Server.Data;
+using KChait.Server.Hubs;
+using KChait.Server.Models;
+using KChait.Server.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -52,10 +52,7 @@ builder.Services
                     (requestPath.StartsWithSegments("/hubs/chat") ||
                      requestPath.StartsWithSegments("/hubs/calls") ||
                      requestPath.StartsWithSegments("/hubs/presence")))
-                {
                     context.Token = accessToken;
-                }
-
                 return Task.CompletedTask;
             }
         };
@@ -71,22 +68,18 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
-
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
 app.UseHttpsRedirection();
 app.UseCors("frontend");
 app.UseAuthentication();
 app.UseAuthorization();
-
 app.MapControllers();
 app.MapHub<ChatHub>("/hubs/chat");
 app.MapHub<CallHub>("/hubs/calls");
 app.MapHub<PresenceHub>("/hubs/presence");
 app.MapGet("/health", () => Results.Ok(new { status = "ok", app = "KChait" }));
-
 app.Run();

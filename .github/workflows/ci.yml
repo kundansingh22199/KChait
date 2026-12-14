@@ -13,13 +13,9 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Build KChait API
+      - name: Build EF tooling project
         run: dotnet build backend/KChait.Api/KChait.Api.csproj --configuration Release
-      - name: Setup .NET 9
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 9.0.x
-      - name: Build generated ASP.NET host
+      - name: Build integrated ASP.NET Core host
         run: dotnet build KChait.Server/KChait.Server.csproj --configuration Release
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -28,6 +24,6 @@ jobs:
       - name: Install React dependencies
         working-directory: kchait.client
         run: npm install
-      - name: Build generated React client
+      - name: Build React client
         working-directory: kchait.client
         run: npm run build

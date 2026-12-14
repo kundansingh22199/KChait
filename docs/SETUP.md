@@ -1,45 +1,65 @@
-# KChait setup
+# KChait local setup (Windows)
 
-Requirements: .NET 8 SDK, SQL Server LocalDB (or SQL Server), and Node.js 20+.
+## Requirements
 
-## API and local SQL Server LocalDB
+- .NET 8 SDK
+- Node.js 20+
+- SQL Server LocalDB (or another SQL Server instance)
+- Visual Studio 2022 with the ASP.NET and JavaScript/TypeScript workloads (optional if using the CLI)
 
-Open PowerShell in `backend/KChait.Api`.
+## 1. Configure the application
 
-1. Copy the example settings file:
-   ```powershell
-   Copy-Item appsettings.Development.example.json appsettings.Development.json
-   ```
-2. The example is preconfigured for Windows SQL Server LocalDB using database `KChaitDB`. If using another SQL Server instance, change only the connection string. Keep the JSON backslash escaped as `\\MSSQLLocalDB`.
-3. Change the JWT key to a private random value of at least 32 characters. Keep `appsettings.Development.json` local; it is ignored by Git.
-4. Restore packages and install the EF tool version matching the .NET 8 EF runtime:
-   ```powershell
-   dotnet restore
-   dotnet tool uninstall --global dotnet-ef
-   dotnet tool install --global dotnet-ef --version 8.0.11
-   dotnet ef --version
-   ```
-   If the tool is not installed, the uninstall command may report that; continue with the install command.
-5. Create and apply the database migration:
-   ```powershell
-   dotnet ef migrations add InitialCreate
-   dotnet ef database update
-   ```
-   The design-time factory uses LocalDB by default and can be overridden with the `KCHAIT_CONNECTION_STRING` environment variable.
-6. Run the API:
-   ```powershell
-   dotnet dev-certs https --trust
-   dotnet run
-   ```
+From the repository root:
 
-Swagger is enabled in Development; health check: `/health`.
+```powershell
+Copy-Item KChait.Server/appsettings.Development.example.json KChait.Server/appsettings.Development.json
+```
 
-## React
+Open `KChait.Server/appsettings.Development.json` and:
+- Keep the LocalDB connection string or replace it with your SQL Server connection string.
+- Replace `Jwt:Key` with a private random secret of at least 32 characters.
+- Keep this file local; it is ignored by Git.
 
-From `frontend`: run `npm install`, copy `.env.example` to `.env.local`, then set `VITE_API_URL=https://localhost:7001/api`, `VITE_SIGNALR_URL=https://localhost:7001` and `VITE_VAPID_PUBLIC_KEY`. Start with `npm run dev`.
+## 2. Create/update the database
 
-All timestamps are persisted as UTC; display in Asia/Kolkata. Generate a matching VAPID public/private key pair for the API and React app; set the private key only in backend environment secrets and the public key as `VITE_VAPID_PUBLIC_KEY`. Configure exact CORS origins and HTTPS for deployments. Add a TURN server for reliable WebRTC across restrictive networks. File storage currently uses local private App_Data and needs durable storage for production.
+The EF Core project and design-time DbContext factory are in `backend/KChait.Api`. From the repository root:
 
-## Important status
+```powershell
+dotnet tool install --global dotnet-ef --version 8.0.11
+dotnet ef migrations add InitialCreate --project backend/KChait.Api/KChait.Api.csproj
+dotnet ef database update --project backend/KChait.Api/KChait.Api.csproj
+```
 
-The first React/API pass includes authentication, one-to-one and group conversations, live chat and presence, read/delivered receipts, message edit/delete/forward/reaction/star actions, attachment upload/download, a basic WebRTC voice/video calling flow, call-history timeline, ringtone/message tones and Web Push plumbing. It still needs local builds, generated EF migration, two-user end-to-end tests, TURN configuration, VAPID key setup, production-grade durable file storage, security hardening and automated tests. See `FEATURE-MIGRATION.md` for the detailed checklist. The legacy ConnectHub repository remains unchanged.
+If an `InitialCreate` migration already exists in your local project, do **not** create it again; run only `dotnet ef database update --project backend/KChait.Api/KChait.Api.csproj`.
+
+The design-time factory uses LocalDB by default. To use another connection for EF commands, set `KCHAIT_CONNECTION_STRING` in the current PowerShell session.
+
+## 3. Run KChait
+
+Open `KChait.sln` and set **KChait.Server** as the startup project, or run:
+
+```powershell
+dotnet dev-certs https --trust
+dotnet run --project KChait.Server/KChait.Server.csproj
+```
+
+The ASP.NET Core SpaProxy starts the React client from `kchait.client` automatically.
+
+- React: http://localhost:5173
+- Swagger: https://localhost:7217/swagger
+- Health: https://localhost:7217/health
+
+Do not run `backend/KChait.Api` separately while using the integrated host; its controllers and hubs are already compiled into `KChait.Server`.
+
+## 4. Push notifications (optional)
+
+Create a VAPID key pair. Set the public key in `kchait.client/.env.local` as `VITE_VAPID_PUBLIC_KEY`, and set the matching private key and subject in `KChait.Server/appsettings.Development.json`. Never expose the private key in a `VITE_*` variable or commit it.
+
+## 5. Production notes
+
+- Configure exact HTTPS CORS origins and strong JWT/VAPID secrets.
+- Use a TURN server for reliable WebRTC across restrictive networks.
+- Move uploaded files from local App_Data to durable private object storage.
+- Run two-user end-to-end tests for authentication, chat, receipts, forwarding, attachments, push notifications and calls before production use.
+
+All timestamps are stored as UTC and displayed in Asia/Kolkata.

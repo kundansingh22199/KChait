@@ -4,7 +4,7 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KChait.Server", "KChait.Server\KChait.Server.csproj", "{A6A4D9A1-6F72-4C5D-90A1-18C8D1DFA123}"
 EndProject
-Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "kchait.client", "kchait.client\kchait.client.esproj", "{B1A6D1A1-5A72-4E9D-9F51-1D3A7A7B1234}"
+Project("{262852C6-CD72-467D-83FE-5EEB1973A190}") = "kchait.client", "kchait.client\kchait.client.esproj", "{B1A6D1A1-5A72-4E9D-9F51-1D3A7A7B1234}"
 EndProject
 Global
  GlobalSection(SolutionConfigurationPlatforms) = preSolution

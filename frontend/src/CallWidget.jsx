@@ -6,7 +6,7 @@ export default function CallWidget({conversation}){
  const [incoming,setIncoming]=useState(null),[offerReady,setOfferReady]=useState(false),[active,setActive]=useState(null),[localStream,setLocalStream]=useState(null),[remoteStream,setRemoteStream]=useState(null),[muted,setMuted]=useState(false),[cameraOff,setCameraOff]=useState(false),[error,setError]=useState('');
  const hub=useRef(null),pc=useRef(null),local=useRef(null),remote=useRef(null),streamRef=useRef(null),pendingOffer=useRef(null),iceQueue=useRef([]);
  useEffect(()=>{const token=localStorage.getItem('kchait_token');if(!token)return;const h=new HubConnectionBuilder().withUrl((import.meta.env.VITE_SIGNALR_URL||'https://localhost:7001')+'/hubs/calls',{accessTokenFactory:()=>token}).withAutomaticReconnect().build();hub.current=h;
- h.on('IncomingCall',c=>{setIncoming(c);setOfferReady(!!pendingOffer.current);});
+ h.on('IncomingCall',c=>{setIncoming(c);setOfferReady(!!pendingOffer.current);});h.on('CallHistoryUpdated',()=>window.dispatchEvent(new Event('kchait-call-history')));
  h.on('ReceiveOffer',e=>{pendingOffer.current={fromUserId:e.fromUserId,description:e.payload};setOfferReady(true);});
  h.on('ReceiveAnswer',async e=>{if(pc.current){await pc.current.setRemoteDescription(new RTCSessionDescription(e.payload)).catch(()=>{});for(const candidate of iceQueue.current.splice(0))await pc.current.addIceCandidate(candidate).catch(()=>{});}});
  h.on('ReceiveIceCandidate',async e=>{const candidate=new RTCIceCandidate(e.payload);if(pc.current?.remoteDescription)await pc.current.addIceCandidate(candidate).catch(()=>{});else iceQueue.current.push(candidate);});

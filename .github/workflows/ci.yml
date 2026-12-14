@@ -13,9 +13,7 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Build EF tooling project
-        run: dotnet build backend/KChait.Api/KChait.Api.csproj --configuration Release
-      - name: Build integrated ASP.NET Core host
+      - name: Build ASP.NET Core server
         run: dotnet build KChait.Server/KChait.Server.csproj --configuration Release
       - name: Setup Node
         uses: actions/setup-node@v4

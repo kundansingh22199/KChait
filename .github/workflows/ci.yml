@@ -9,19 +9,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Setup .NET
+      - name: Setup .NET 8
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Restore and build API
+      - name: Build KChait API
         run: dotnet build backend/KChait.Api/KChait.Api.csproj --configuration Release
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Build generated ASP.NET host
+        run: dotnet build KChait.Server/KChait.Server.csproj --configuration Release
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install frontend dependencies
-        working-directory: frontend
+      - name: Install React dependencies
+        working-directory: kchait.client
         run: npm install
-      - name: Build React frontend
-        working-directory: frontend
+      - name: Build generated React client
+        working-directory: kchait.client
         run: npm run build

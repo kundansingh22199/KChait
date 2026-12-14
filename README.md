@@ -10,6 +10,8 @@ Real-time chat application rebuilt with **ASP.NET Core 8 Web API + React**.
 - **Notifications:** Web Push service worker and VAPID support.
 - **Time:** UTC persistence, Asia/Kolkata display.
 
+The original Visual Studio template folders `KChait.Server/` and `kchait.client/` are not the active implementation. Use the new `backend/` and `frontend/` folders below.
+
 ## Repository layout
 - `backend/KChait.Api` — API, data models, controllers and SignalR hubs.
 - `frontend` — React single-page application.

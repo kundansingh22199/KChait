@@ -1,6 +1,0 @@
-using KChait.Api.Data;using KChait.Api.Infrastructure;using Microsoft.AspNetCore.Authorization;using Microsoft.AspNetCore.Mvc;using Microsoft.EntityFrameworkCore;
-namespace KChait.Api.Controllers;[ApiController][Authorize][Route("api/users")]public sealed class UsersController(KChaitDbContext db):ControllerBase{
-[HttpGet]public async Task<IActionResult> List(){var id=User.Id();return Ok(await db.Users.Where(x=>x.Id!=id).OrderBy(x=>x.FullName).Select(x=>new{id=x.Id,fullName=x.FullName,email=x.Email,profileImageUrl=x.ProfileImageUrl,isOnline=x.IsOnline,lastSeenAt=x.LastSeenAt}).ToListAsync());}
-[HttpGet("me")]public async Task<IActionResult> Me(){var id=User.Id();var u=await db.Users.Where(x=>x.Id==id).Select(x=>new{id=x.Id,fullName=x.FullName,email=x.Email,profileImageUrl=x.ProfileImageUrl}).SingleOrDefaultAsync();return u is null?NotFound():Ok(u);}
-public sealed record UpdateDto(string FullName);[HttpPut("me")]public async Task<IActionResult> Update(UpdateDto d){var u=await db.Users.FindAsync(User.Id());if(u is null)return NotFound();if(string.IsNullOrWhiteSpace(d.FullName))return BadRequest();u.FullName=d.FullName.Trim();u.UpdatedAt=DateTime.UtcNow;await db.SaveChangesAsync();return NoContent();}
-}

@@ -361,3 +361,13 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# React / Node
+node_modules/
+dist/
+
+# Local secrets and development configuration
+.env
+.env.*
+!*.env.example
+backend/**/appsettings.Development.json
+backend/**/App_Data/uploads/
